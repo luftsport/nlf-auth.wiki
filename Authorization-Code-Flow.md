@@ -121,6 +121,7 @@ The `id_token` should contain:
     'Luftsport/Seilfly': 111,
     'Luftsport/Ballongflyging': 235
 }
+```
 
 The `roles` field contains a simplefied list of the users functions (roles) registered at the level your client is registered for:
 - your client is registered and will verify membership in activity (seksjon), then all functions (roles) are retrieved as they are in respective activities. So it will become `motorfly_klubbleder` as in the user has the role leder in one of the activities' clubs.
