@@ -27,7 +27,7 @@ Your client must be pre-registered with at least:
 ### 1. Start the authorization request
 
 Redirect the browser with a GET to:
-```
+```http
 GET https://<NLF_AUTH_SERVER_BASE_URL>/<SERVER_PROXY_AUTH>
   ?client_id=<your_client_id>
   &redirect_uri=<your_registered_redirect_uri>
@@ -46,7 +46,7 @@ On *validation failure* the server either renders an error page or redirects bac
 ### 2. Handling the callback
 
 After successful authentication the user is redirected to your redirect_uri with query parameters similar to:
-```
+```http
 ?code=<JWT>
 &token_type=JWT
 &expires_in=<seconds>
@@ -60,7 +60,7 @@ Never expose the client secret in the browser.
 ### 3. Exchange the code for tokens
 
 From your backend, POST (form-urlencoded) to:
-```
+```http
 POST https://<NLF_AUTH_SERVER_BASE_URL>/token
 Content-Type: application/x-www-form-urlencoded
 
@@ -74,7 +74,6 @@ grant_type=authorization_code
 A successful response (JSON) looks roughly like:
 
 ```json
-
 {
   "access_token": "<JWT>",
   "token_type": "bearer",
@@ -91,7 +90,7 @@ On failure you receive a JSON error (access_denied, etc.) with a 401.
 
 The `id_token` should contain:
 
-```
+```json
 {
   "iss": <ISSUER>,
   "exp": <timestamp>,
@@ -143,7 +142,7 @@ Verify the signature with the corresponding public certificate that belongs to y
 
 Using the `/logout` endpoint proxies the user to the Buypass logout endpoint. Note that this will kill the NIF SSO session for all applications like MinIdrett, Klubbadmin, Sportsadmin etc. Using this logout resource is optional for whatever context exists in the local application
 
-```
+```http
 GET https://<NLF_AUTH_SERVER_BASE_URL>/<SERVER_PROXY_AUTH>
   ?client_id=<your_client_id>
   &redirect_uri=<your_registered_redirect_uri+path>
