@@ -28,9 +28,9 @@ Your client must be pre-registered with at least:
 
 Redirect the browser with a GET to:
 ```http
-GET https://<NLF_AUTH_SERVER_BASE_URL>/<SERVER_PROXY_AUTH>
+GET https://<NLF_AUTH_SERVER_BASE_URL>/auth
   ?client_id=<your_client_id>
-  &redirect_uri=<your_registered_redirect_uri>
+  &redirect_uri=<your_registered_redirect_uri+path>
   &response_type=code
   &scope=read
   &shebang=0          # optional; set to 1 for hash-routing SPAs (adds #!/ )
@@ -68,7 +68,7 @@ grant_type=authorization_code
 &code=<the_code_from_callback>
 &client_id=<your_client_id>
 &client_secret=<your_client_secret>
-&redirect_uri=<the_same_redirect_uri>
+&redirect_uri=<your_registered_redirect_uri+path>
 ```
 
 A successful response (JSON) looks roughly like:
@@ -143,7 +143,7 @@ Verify the signature with the corresponding public certificate that belongs to y
 Using the `/logout` endpoint proxies the user to the Buypass logout endpoint. Note that this will kill the NIF SSO session for all applications like MinIdrett, Klubbadmin, Sportsadmin etc. Using this logout resource is optional for whatever context exists in the local application
 
 ```http
-GET https://<NLF_AUTH_SERVER_BASE_URL>/<SERVER_PROXY_AUTH>
+GET https://<NLF_AUTH_SERVER_BASE_URL>/logout
   ?client_id=<your_client_id>
   &redirect_uri=<your_registered_redirect_uri+path>
   &id_token_hint=<id_token>
@@ -154,7 +154,7 @@ You should let your local application handle logout locally before redirecting t
 ## Useful endpoints (all require a valid client):
 ```
 POST /verify – body {"access_token": "…", "client_id": "…"}
-POST /introspection – form access_token, client_id, client_secret (verifies the token and returns it as valid json)
+POST /introspection – form access_token/id_token, client_id, client_secret (verifies the token and returns it as valid json)
 POST /revoke – body with access_token + client_id 
 POST /user or /userinfo – retrieve basic user info / person_id
 ```
