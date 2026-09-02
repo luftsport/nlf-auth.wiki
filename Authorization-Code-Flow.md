@@ -167,7 +167,7 @@ Activity / membership verification: After Buypass login, which every NIF member 
 The internal upstream flow always uses the authorization-code grant against NIF/Buypass; the client never talks to Buypass directly.
 
 
-## Minimal client example (Python / requests)python
+## Minimal client example (Python / requests)
 
 ```python
 import urllib.parse
