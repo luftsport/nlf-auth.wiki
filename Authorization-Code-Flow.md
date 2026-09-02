@@ -15,6 +15,7 @@ Your client must be pre-registered with at least:
 - organizations (optional list of allowed organizations; if validated, the user must have at least membership in one of the listed clubs or disciplines)
 - certificate material for JWT signing/verification is not required
 
+You might have success pointing your client to the well-known definition file at https://<NLF_AUTH_SERVER_BASE_URL>/.well-known
 
 ## Summary Authorization Code Flow
 1. Redirect the user-agent to the nlf-auth authorization endpoint. 
@@ -136,7 +137,7 @@ The access token is a JWT signed with your client’s private key (RS256).
 
 Claims typically include iss, exp, iat, person_id, melwin_id, client_id.
 
-Verify the signature with the corresponding public certificate that belongs to your client_id (only for `access_token` flow).
+Verify the signature with the corresponding public certificate that belongs to your client_id (only for `access_token` flow). The public certificate can be found via the /.well-known/jwks.json
 
 ### 5. Logout
 
@@ -165,7 +166,6 @@ Activity / membership verification: After Buypass login, which every NIF member 
 
 The internal upstream flow always uses the authorization-code grant against NIF/Buypass; the client never talks to Buypass directly.
 
-There is no public discovery document or standard OIDC well-known endpoint exposed for clients yet.
 
 ## Minimal client example (Python / requests)python
 
