@@ -34,7 +34,7 @@ GET https://<NLF_AUTH_SERVER_BASE_URL>/auth
   &redirect_uri=<your_registered_redirect_uri+path>
   &response_type=code
   &scope=read
-  &shebang=0          # optional; set to 1 for hash-routing SPAs (adds #!/ )
+  &shebang=0          # optional; set to 1 for hash-bang-routing SPAs (adds #!/ )
 ```
 
 - all of client_id, redirect_uri and response_type are required.
@@ -52,11 +52,14 @@ After successful authentication the user is redirected to your redirect_uri with
 &token_type=JWT
 &expires_in=<seconds>
 &scope=<scope>
+&id_token=<nif id token>
 ```
 
-Treat the value of code as a short-lived authorization code (it is actually a signed JWT issued by nlf-auth).
+Treat the value of code as a short-lived authorization code (it is a signed JWT issued by nlf-auth).
 Verify that any state you sent matches (if you added one).
 Never expose the client secret in the browser.
+
+The `id_token` in the query parameters hitting your redirect_uri is the id_token issued by NIF. If your application want to be able to log the user out of the NIF SSO session, you need to store the token for use as `/logout?id_token_hint=<nif_id_token>&...` 
 
 ### 3. Exchange the code for tokens
 
@@ -141,13 +144,15 @@ Verify the signature with the corresponding public certificate that belongs to y
 
 ### 5. Logout
 
-Using the `/logout` endpoint proxies the user to the Buypass logout endpoint. Note that this will kill the NIF SSO session for all applications like MinIdrett, Klubbadmin, Sportsadmin etc. Using this logout resource is optional for whatever context exists in the local application
+Using the `/logout` endpoint proxies the user to the Buypass logout endpoint. Note that this will kill the NIF SSO session for all applications like MinIdrett, Klubbadmin, Sportsadmin etc. Using the logout resource is optional for whatever context exists in the local application.
+
+To be able to log out of NIF successfully you need to have the nif id_token, `id_token` from 2., and add it as `id_token_hint` to the query params. 
 
 ```http
 GET https://<NLF_AUTH_SERVER_BASE_URL>/logout
   ?client_id=<your_client_id>
   &redirect_uri=<your_registered_redirect_uri+path>
-  &id_token_hint=<id_token>
+  &id_token_hint=<nif_id_token>
 ```
 
 You should let your local application handle logout locally before redirecting to the external logout. 
@@ -157,7 +162,7 @@ You should let your local application handle logout locally before redirecting t
 POST /verify – body {"access_token": "…", "client_id": "…"}
 POST /introspection – form access_token/id_token, client_id, client_secret (verifies the token and returns it as valid json)
 POST /revoke – body with access_token + client_id 
-POST /user or /userinfo – retrieve basic user info / person_id
+POST /user or /userinfo – retrieve basic user info / person_id (id_token)
 ```
 
 ## Important behavioural notes
